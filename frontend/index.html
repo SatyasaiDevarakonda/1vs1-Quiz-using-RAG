@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 1v1 - Real-time Multiplayer</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Connection Status -->
+    <div id="connection-status" class="connection-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting...</span>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="error-toast hidden"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen card">
+            <div class="logo">
+                <h1>Quiz <span class="highlight">1v1</span></h1>
+                <p class="subtitle">Real-time multiplayer quiz battles</p>
+            </div>
+            
+            <div id="home-buttons" class="button-group">
+                <button id="btn-create" class="btn btn-primary">🎮 Create Room</button>
+                <button id="btn-join" class="btn btn-secondary">🚪 Join Room</button>
+            </div>
+            
+            <!-- Create Room Form -->
+            <form id="create-form" class="form hidden">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="create-name" class="input" placeholder="Enter your name" maxlength="20" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Room</button>
+                <button type="button" id="create-back" class="btn btn-secondary">← Back</button>
+            </form>
+            
+            <!-- Join Room Form -->
+            <form id="join-form" class="form hidden">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="join-name" class="input" placeholder="Enter your name" maxlength="20" required>
+                </div>
+                <div class="form-group">
+                    <label>Room Code</label>
+                    <input type="text" id="join-code" class="input input-code" placeholder="Enter 4-digit code" maxlength="4" pattern="[0-9]{4}" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Join Room</button>
+                <button type="button" id="join-back" class="btn btn-secondary">← Back</button>
+            </form>
+            
+            <div class="footer">Phase 1 • FastAPI + SQLite</div>
+        </div>
+
+        <!-- Waiting Room Screen -->
+        <div id="waiting-screen" class="screen card hidden">
+            <div class="room-code-display">
+                <p class="label">Room Code</p>
+                <div class="code-box">
+                    <span id="display-room-code">----</span>
+                </div>
+                <p class="hint">Share this code with your opponent</p>
+            </div>
+            
+            <div class="players-section">
+                <p class="label">Players (<span id="player-count">0</span>/2)</p>
+                <div id="players-list" class="players-list"></div>
+            </div>
+            
+            <div id="waiting-status" class="status-box">
+                Waiting for another player to join
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <!-- Score Header -->
+            <div class="score-header">
+                <div id="player1-score" class="player-score"></div>
+                <div class="vs">VS</div>
+                <div id="player2-score" class="player-score"></div>
+            </div>
+            
+            <!-- Question Card -->
+            <div class="card question-card">
+                <div class="question-header">
+                    <span id="question-progress">Question 1 of 5</span>
+                    <div class="timer">
+                        <svg class="timer-svg" viewBox="0 0 36 36">
+                            <circle class="timer-bg" cx="18" cy="18" r="16"/>
+                            <circle id="timer-circle" class="timer-progress" cx="18" cy="18" r="16"/>
+                        </svg>
+                        <span id="timer-text">15</span>
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                
+                <h2 id="question-text" class="question-text">Loading question...</h2>
+                
+                <div id="options-container" class="options-container"></div>
+                
+                <div id="answer-feedback" class="answer-feedback hidden"></div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen card hidden">
+            <div id="result-header" class="result-header"></div>
+            
+            <div id="scoreboard" class="scoreboard"></div>
+            
+            <button id="btn-play-again" class="btn btn-primary">🎮 Play Again</button>
+        </div>
+    </div>
+
+    <script src="/static/js/socket.js"></script>
+    <script src="/static/js/game.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
